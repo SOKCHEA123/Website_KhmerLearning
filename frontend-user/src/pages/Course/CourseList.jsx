@@ -9,6 +9,9 @@ export const lessonList = [
         badgeEN: "New",
         lessonsCountKH: "១២ វីដេអូមេរៀន",
         lessonsCountEN: "12 Video Lessons",
+        // ✅ បន្ថែមរូបភាព និងរយៈពេលវីដេអូ
+        thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+        duration: "12:45"
     },
     {
         id: 2,
@@ -20,6 +23,9 @@ export const lessonList = [
         badgeEN: "Essential",
         lessonsCountKH: "២៤ វគ្គវីដេអូ",
         lessonsCountEN: "24 Video Courses",
+        // ✅ បន្ថែមរូបភាព និងរយៈពេលវីដេអូ
+        thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+        duration: "24:10"
     },
     {
         id: 3,
@@ -31,5 +37,8 @@ export const lessonList = [
         badgeEN: "Popular",
         lessonsCountKH: "៥០+ ការណែនាំតាមវីដេអូ",
         lessonsCountEN: "50+ Video Guides",
+        // ✅ បន្ថែមរូបភាព និងរយៈពេលវីដេអូ
+        thumbnail: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
+        duration: "45:00"
     }
 ];

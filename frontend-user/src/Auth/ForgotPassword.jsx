@@ -52,37 +52,53 @@ const ForgotPassword = ({ language }) => {
                 ) : (
                     <form className="mt-4 space-y-5" onSubmit={handleSubmit}>
                         <div className="space-y-4">
-                            {/* ប្រអប់ Email */}
+                            {/* ប្រអប់ Email (មាន Icon ស្រោមសំបុត្រ) */}
                             <div className="text-left">
                                 <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
                                     {t.emailLabel || 'Email'}
                                 </label>
-                                <input
-                                    type="email"
-                                    required
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
-                                    placeholder="example@gmail.com"
-                                />
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <input
+                                        type="email"
+                                        required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
+                                        placeholder="example@gmail.com"
+                                    />
+                                </div>
                             </div>
                         </div>
 
-                        {/* ប៊ូតុងផ្ញើ */}
+                        {/* ប៊ូតុងផ្ញើ (មាន Icon ស្រោមសំបុត្រហោះ) */}
                         <button
                             type="submit"
-                            className="w-full py-3 px-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all mt-4"
+                            className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all mt-4"
                         >
                             {language === 'KH' ? 'ផ្ញើតំណកំណត់ឡើងវិញ' : 'Send Reset Link'}
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                            </svg>
                         </button>
                     </form>
                 )}
 
-                {/* តំណភ្ជាប់ត្រឡប់ទៅ Login វិញ */}
+                {/* តំណភ្ជាប់ត្រឡប់ទៅ Login វិញ (មាន Icon ព្រួញថយក្រោយ) */}
                 <div className="text-center mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                         {language === 'KH' ? 'ចងចាំលេខសម្ងាត់ហើយមែនទេ?' : 'Remember your password?'}{' '}
-                        <Link to="/login" className="text-primary-600 dark:text-primary-400 font-bold hover:underline">
+                        <Link 
+                            to="/login" 
+                            className="inline-flex items-center gap-1 text-primary-600 dark:text-primary-400 font-bold hover:underline"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
                             {language === 'KH' ? 'ចូលទីនេះ' : 'Back to Login'}
                         </Link>
                     </p>

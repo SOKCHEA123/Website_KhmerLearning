@@ -15,16 +15,21 @@ export const khmer = {
     loginDesc: "សូមស្វាគមន៍មកកាន់ Khmer Learning វិញ!",
     emailLabel: "អ៊ីមែល",
     passwordLabel: "ពាក្យសម្ងាត់",
+    forgotPassword: "ភ្លេចលេខសម្ងាត់?",
     loginBtn: "ចូល",
+    orContinueWith: "ឬបន្តជាមួយ",
+    continueWithGoogle: "ចូលជាមួយ Google",
     noAccount: "មិនទាន់មានគណនីមែនទេ?",
     registerHere: "ចុះឈ្មោះទីនេះ",
-    
+
     registerTitle: "បង្កើតគណនី",
     registerDesc: "ចាប់ផ្តើមរៀនភាសាខ្មែរជាមួយពួកយើងថ្ងៃនេះ!",
     fullNameLabel: "ឈ្មោះពេញ",
+    fullNamePlaceholder: "បញ្ចូលឈ្មោះពេញរបស់អ្នក",
     confirmPasswordLabel: "បញ្ជាក់ពាក្យសម្ងាត់",
     registerBtn: "ចុះឈ្មោះ",
+    registerWithGoogle: "ចុះឈ្មោះជាមួយ Google",
+    passwordMismatch: "ពាក្យសម្ងាត់មិនដូចគ្នាទេ!",
     hasAccount: "មានគណនីរួចហើយមែនទេ?",
     loginHere: "ចូលទីនេះ"
-    
 };

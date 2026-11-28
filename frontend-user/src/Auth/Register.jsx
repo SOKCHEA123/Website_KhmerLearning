@@ -20,7 +20,7 @@ const Register = ({ language }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (password !== confirmPassword) {
-            alert("Passwords do not match!");
+            alert(t.passwordMismatch || "Passwords do not match!");
             return;
         }
         console.log("Registering with:", name, email, password);
@@ -36,10 +36,10 @@ const Register = ({ language }) => {
                         <img src={logoImg} alt="Logo" className="w-full h-full object-cover" />
                     </div>
                     <h2 className="text-center text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">
-                        {t.registerTitle || 'Create Account'}
+                        {t.registerTitle}
                     </h2>
                     <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-                        {t.registerDesc || 'Start learning with us today!'}
+                        {t.registerDesc}
                     </p>
                 </div>
 
@@ -49,7 +49,7 @@ const Register = ({ language }) => {
                         {/* ប្រអប់ Full Name (មាន Icon មនុស្ស) */}
                         <div className="text-left">
                             <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                {t.nameLabel || 'Full Name'}
+                                {t.fullNameLabel}
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -63,7 +63,7 @@ const Register = ({ language }) => {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
-                                    placeholder="Enter your full name"
+                                    placeholder={t.fullNamePlaceholder || "Enter your full name"}
                                 />
                             </div>
                         </div>
@@ -71,7 +71,7 @@ const Register = ({ language }) => {
                         {/* ប្រអប់ Email (មាន Icon ស្រោមសំបុត្រ) */}
                         <div className="text-left">
                             <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                {t.emailLabel || 'Email'}
+                                {t.emailLabel}
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -93,7 +93,7 @@ const Register = ({ language }) => {
                         {/* ប្រអប់ Password (មាន Icon កូនសោ និងភ្នែក) */}
                         <div className="text-left">
                             <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                {t.passwordLabel || 'Password'}
+                                {t.passwordLabel}
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -126,7 +126,7 @@ const Register = ({ language }) => {
                         {/* ប្រអប់ Confirm Password (មាន Icon កូនសោ និងភ្នែក) */}
                         <div className="text-left">
                             <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                {t.confirmPasswordLabel || 'Confirm Password'}
+                                {t.confirmPasswordLabel}
                             </label>
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -162,7 +162,7 @@ const Register = ({ language }) => {
                         type="submit"
                         className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all mt-4"
                     >
-                        {t.registerBtn || 'Register'}
+                        {t.registerBtn}
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
@@ -178,7 +178,7 @@ const Register = ({ language }) => {
                         </div>
                         <div className="relative flex justify-center text-sm">
                             <span className="px-3 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 font-medium">
-                                {language === 'KH' ? 'ឬបន្តជាមួយ' : 'Or continue with'}
+                                {t.orContinueWith}
                             </span>
                         </div>
                     </div>
@@ -195,16 +195,16 @@ const Register = ({ language }) => {
                                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                             </svg>
-                            {language === 'KH' ? 'ចុះឈ្មោះជាមួយ Google' : 'Continue with Google'}
+                            {t.registerWithGoogle}
                         </button>
                     </div>
                 </div>
 
                 {/* តំណភ្ជាប់ទៅ Login */}
                 <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
-                    {t.haveAccount || 'Already have an account?'}{' '}
+                    {t.hasAccount}{' '}
                     <Link to="/login" className="text-primary-600 dark:text-primary-400 font-bold hover:underline">
-                        {t.loginHere || 'Login here'}
+                        {t.loginHere}
                     </Link>
                 </p>
             </div>

@@ -15,15 +15,21 @@ export const english = {
     loginDesc: "Welcome back to Khmer Learning!",
     emailLabel: "Email",
     passwordLabel: "Password",
+    forgotPassword: "Forgot password?",
     loginBtn: "Login",
+    orContinueWith: "Or continue with",
+    continueWithGoogle: "Continue with Google",
     noAccount: "Don't have an account?",
     registerHere: "Register here",
-    
+
     registerTitle: "Create Account",
     registerDesc: "Start learning with us today!",
     fullNameLabel: "Full Name",
+    fullNamePlaceholder: "Enter your full name",
     confirmPasswordLabel: "Confirm Password",
     registerBtn: "Register",
+    registerWithGoogle: "Sign up with Google",
+    passwordMismatch: "Passwords do not match!",
     hasAccount: "Already have an account?",
     loginHere: "Login here"
 };

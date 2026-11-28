@@ -81,30 +81,34 @@ export const FESTIVAL_OPTIONS = [
   },
 ];
 
-/* ─── Helpers & Icons ───────────────────────────────────────────── */
+/* ─── Helpers & Colored Icons ───────────────────────────────────── */
 const NAV = [
   {
     to: '/',
     labelKH: 'ទំព័រដើម',
     labelEN: 'Home',
+    iconColor: 'text-sky-500 dark:text-sky-400',
     icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />,
   },
   {
     to: '/courses',
     labelKH: 'វគ្គសិក្សា',
     labelEN: 'Courses',
+    iconColor: 'text-emerald-500 dark:text-emerald-400',
     icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />,
   },
   {
     to: '/about',
     labelKH: 'អំពីយើង',
     labelEN: 'About',
+    iconColor: 'text-violet-500 dark:text-violet-400',
     icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
   },
   {
     to: '/contact',
     labelKH: 'ទាក់ទងយើង',
     labelEN: 'Contact Us',
+    iconColor: 'text-rose-500 dark:text-rose-400',
     icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />,
   },
 ];
@@ -257,7 +261,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
 
             {/* ── Desktop Nav ── */}
             <nav className="hidden xl:flex items-center gap-1">
-              {NAV.map(({ to, labelKH, labelEN, icon }) => {
+              {NAV.map(({ to, labelKH, labelEN, icon, iconColor }) => {
                 const active = location.pathname === to;
                 return (
                   <Link
@@ -267,7 +271,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                       active ? `active ${activeText} ${activeBg}` : `${idleText} ${hoverBg}`
                     }`}
                   >
-                    <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className={`w-4 h-4 flex-shrink-0 ${iconColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       {icon}
                     </svg>
                     <span>{language === 'KH' ? labelKH : labelEN}</span>
@@ -299,7 +303,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                   <span className="hidden md:inline max-w-[110px] truncate">
                     {language === 'KH' ? currentFestivalObj.labelKH : currentFestivalObj.labelEN}
                   </span>
-                  <svg className="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
@@ -350,19 +354,19 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
               <button
                 onClick={() => setDarkMode(!darkMode)}
                 className="hdr-btn p-2 rounded-lg"
-                style={{ ...iconBtn, color: D ? '#fbbf24' : '#64748b' }}
+                style={{ ...iconBtn, color: D ? '#fbbf24' : '#f59e0b' }}
                 aria-label="Toggle dark mode"
               >
                 {D
-                  ? <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                  : <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                  ? <svg className="w-[18px] h-[18px] text-amber-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                  : <svg className="w-[18px] h-[18px] text-indigo-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
                 }
               </button>
 
               {/* Language */}
               <button
                 onClick={toggleLang}
-                className="hdr-btn flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-primary"
+                className="hdr-btn flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-sky-600 dark:text-sky-400"
                 style={iconBtn}
               >
                 {language === 'KH'
@@ -376,10 +380,10 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
                   className="hdr-btn p-2 rounded-lg"
-                  style={{ ...iconBtn, color: D ? '#94a3b8' : '#475569' }}
+                  style={iconBtn}
                   aria-label="Toggle menu"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {isMenuOpen
                       ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/>
                       : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -392,7 +396,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
               <div className="hidden sm:block relative" ref={dropdownRef}>
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className={`hdr-btn flex items-center justify-center w-9 h-9 rounded-lg ${activeBg} ${activeText} border border-primary/20`}
+                  className="hdr-btn flex items-center justify-center w-9 h-9 rounded-lg bg-indigo-500/10 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
                   aria-label="User menu"
                 >
                   <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -416,14 +420,16 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                       {
                         to: '/login',
                         label: language === 'KH' ? 'ចូលគណនី' : 'Login',
+                        iconColor: 'text-emerald-500 dark:text-emerald-400',
                         icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />,
                       },
                       {
                         to: '/register',
                         label: language === 'KH' ? 'ចុះឈ្មោះថ្មី' : 'Register',
+                        iconColor: 'text-blue-500 dark:text-blue-400',
                         icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />,
                       },
-                    ].map(({ to, label, icon }, i, arr) => (
+                    ].map(({ to, label, icon, iconColor }, i, arr) => (
                       <Link
                         key={to}
                         to={to}
@@ -437,7 +443,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                             : 'none',
                         }}
                       >
-                        <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className={`w-4 h-4 ${iconColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           {icon}
                         </svg>
                         {label}
@@ -481,7 +487,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                     D ? 'bg-primary/20 border-primary/30 text-primary-400' : 'bg-primary/10 border-primary/20 text-primary'
                   }`}
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-emerald-500 dark:text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                   </svg>
                   {language === 'KH' ? 'ចូល' : 'Login'}
@@ -491,7 +497,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                   onClick={() => setIsMenuOpen(false)}
                   className="hdr-btn flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-semibold text-white bg-primary hover:bg-primary-600 shadow-sm"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                   </svg>
                   {language === 'KH' ? 'ចុះឈ្មោះ' : 'Register'}
@@ -532,7 +538,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
 
               {/* Nav links */}
               <div className="space-y-0.5">
-                {NAV.map(({ to, labelKH, labelEN, icon }) => {
+                {NAV.map(({ to, labelKH, labelEN, icon, iconColor }) => {
                   const active = location.pathname === to;
                   return (
                     <Link
@@ -546,7 +552,7 @@ const Header = ({ language, setLanguage, festivalTheme, setFestivalTheme }) => {
                         active ? `${activeText} ${activeBg}` : `${idleText} ${hoverBg}`
                       }`}
                     >
-                      <svg className="w-4 h-4 flex-shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className={`w-4 h-4 flex-shrink-0 ${iconColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         {icon}
                       </svg>
                       {language === 'KH' ? labelKH : labelEN}
